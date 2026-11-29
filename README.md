@@ -92,3 +92,7 @@ A cross-platform enterprise authentication portal built with React Native, Expo 
 * **Role-Based Access Control (RBAC):** Add role-based access (Admin / User) to manage permissions and restrict administrative views.
 
 * **Persistent User Profiles:** Store authenticated user data and session metadata in a database.
+
+## License
+
+This project is licensed under the terms specified in the [LICENSE](./LICENSE) file.
