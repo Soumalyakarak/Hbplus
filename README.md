@@ -1,56 +1,94 @@
-# Welcome to your Expo app 👋
+# Hbplus Portal
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform enterprise authentication portal built with React Native, Expo Router, and React Native for Web, secured with domain-restricted Google OAuth via Supabase Auth.
 
-## Get started
+**Live Demo:** <https://hbplus-ytxn.netlify.app>
 
-1. Install dependencies
+## Features
 
-   ```bash
-   npm install
-   ```
+* **Cross-Platform Support:** Built with Expo and React Native for Web to support both mobile and web browsers from a single codebase.
 
-2. Start the app
+* **Google OAuth Integration:** Streamlined single sign-on (SSO) powered by Supabase Auth.
 
-   ```bash
-   npx expo start
-   ```
+* **Domain-Restricted Access:** Enforces organization-level access control by verifying that authenticated email addresses end with `@hbplus.fit`, automatically signing out unauthorized accounts.
 
-In the output, you'll find options to open the app in a
+* **SPA Web Deployment:** Configured for single-page application routing on Netlify.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Tech Stack
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+* **Framework:** React Native, Expo, Expo Router
 
-## Get a fresh project
+* **Web Support:** React Native for Web
 
-When you're ready, run:
+* **Authentication:** Supabase Auth (Google OAuth Provider)
 
-```bash
-npm run reset-project
+* **Hosting:** Netlify
+
+## Project Structure
+
+```
+├── assets/          # App icons, splash screens, and static images
+├── public/          # Static web assets & Netlify _redirects for SPA routing
+├── scripts/         # Utility scripts
+├── src/             # Application routes, components, and auth logic
+├── app.json         # Expo configuration (set to single-page web output)
+└── package.json     # Project dependencies
+
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Getting Started
 
-### Other setup steps
+### Prerequisites
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+* Node.js (v18 or newer)
 
-## Learn more
+* A Supabase project with Google OAuth enabled
 
-To learn more about developing your project with Expo, look at the following resources:
+### Installation
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. **Clone the repository:**
 
-## Join the community
+   ```
+   git clone https://github.com/<your-username>/<your-repo-name>.git
+   cd <your-repo-name>
+   
+   ```
 
-Join our community of developers creating universal apps.
+2. **Install dependencies:**
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+   ```
+   npm install
+   
+   ```
+
+3. **Configure environment variables:**
+   Create a `.env` file in the project root with your Supabase credentials:
+
+   ```
+   EXPO_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   
+   ```
+
+4. **Run the development server:**
+
+   ```
+   npx expo start --web
+   
+   ```
+
+## Deployment (Netlify)
+
+* **Build Command:** `npx expo export -p web`
+
+* **Publish Directory:** `dist`
+
+* **SPA Routing:** Handled via `public/_redirects` (`/* /index.html 200`).
+
+* **Supabase URL Configuration:** Ensure `https://hbplus-ytxn.netlify.app` is set as the Site URL and `https://*.netlify.app/**` is whitelisted under Redirect URLs.
+
+## Future Scope
+
+* **Role-Based Access Control (RBAC):** Add role-based access (Admin / User) to manage permissions and restrict administrative views.
+
+* **Persistent User Profiles:** Store authenticated user data and session metadata in a database.
