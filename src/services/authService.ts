@@ -2,7 +2,7 @@ import { supabase } from './supabase';
 import { Platform } from 'react-native';
 import * as Linking from 'expo-linking';
 
-const ALLOWED_DOMAIN = '@gmail.com';
+const ALLOWED_DOMAIN = '@hbplus.fit';
 
 export async function signInWithGoogle() {
   const redirectTo = Platform.OS === 'web' 
